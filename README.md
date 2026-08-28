@@ -8,21 +8,21 @@ A lightweight S3-compatible object storage server implementation. Perfect for ho
 
 ### 🔐 SSL Automation
 
-#### [🔒 Let's Encrypt Manager](src/ssl-automation/letsencrypt-manager)
+#### [🔒 Let's Encrypt Manager](modules/ssl-automation/letsencrypt-manager)
 
 Automatic SSL certificate management from Let's Encrypt for production deployments. Provides seamless HTTPS integration for Docker containers using nginx-proxy and acme-companion.
-[Learn more about Let's Encrypt Manager configuration](src/ssl-automation/letsencrypt-manager/README.md).
+[Learn more about Let's Encrypt Manager configuration](modules/ssl-automation/letsencrypt-manager/README.md).
 
-#### [🏠 Step CA Manager](src/ssl-automation/step-ca-manager)
+#### [🏠 Step CA Manager](modules/ssl-automation/step-ca-manager)
 
 Local domain stack with trusted self-signed certificates for virtual network deployments. Includes private CA management and local DNS resolution for development environments.
-[Learn more about Step CA Manager configuration](src/ssl-automation/step-ca-manager/README.md).
+[Learn more about Step CA Manager configuration](modules/ssl-automation/step-ca-manager/README.md).
 
 ## 🌐 Services
 
 ### 🦀 RustFS
 
-**Location:** [`src/rustfs/`](src/rustfs/)
+**Location:** [`app/`](app/)
 
 A modular Docker Compose configuration system for RustFS S3-compatible object storage with support for multiple environments.
 
@@ -40,7 +40,7 @@ Each component has its own README with detailed setup instructions. Choose the c
 ### RustFS Quick Start
 
 ```bash
-cd src/rustfs/
+cd app/
 sb build
 cd build/forwarding/
 cp .env.example .env

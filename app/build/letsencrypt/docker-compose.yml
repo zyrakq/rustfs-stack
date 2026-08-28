@@ -1,9 +1,9 @@
 x-logging: &default-logging
-  driver: "json-file"
+  driver: json-file
   options:
-    max-size: "${LOG_MAX_SIZE:-10m}"
-    max-file: "${LOG_MAX_FILE:-3}"
-    compress: "${LOG_COMPRESS:-true}"
+    max-size: ${LOG_MAX_SIZE:-10m}
+    max-file: ${LOG_MAX_FILE:-3}
+    compress: ${LOG_COMPRESS:-true}
 x-healthcheck: &default-healthcheck
   test: ["CMD", "sh", "-c", "curl -f http://127.0.0.1:9000/health && curl -f http://127.0.0.1:9001/rustfs/console/health"]
   interval: 30s
@@ -20,10 +20,10 @@ services:
     environment:
       RUSTFS_VOLUMES: ${RUSTFS_VOLUMES:-/data/rustfs{0..3}}
       RUSTFS_CONSOLE_ENABLE: ${RUSTFS_CONSOLE_ENABLE:-true}
-      RUSTFS_CORS_ALLOWED_ORIGINS: ${RUSTFS_CORS_ALLOWED_ORIGINS:-*}
-      RUSTFS_CONSOLE_CORS_ALLOWED_ORIGINS: ${RUSTFS_CONSOLE_CORS_ALLOWED_ORIGINS:-*}
       RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY}
       RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY}
+      RUSTFS_CORS_ALLOWED_ORIGINS: ${RUSTFS_CORS_ALLOWED_ORIGINS:-*}
+      RUSTFS_CONSOLE_CORS_ALLOWED_ORIGINS: ${RUSTFS_CONSOLE_CORS_ALLOWED_ORIGINS:-*}
       VIRTUAL_HOST_MULTIPORTS: |-
         ${VIRTUAL_HOST}:
           "/":
@@ -39,7 +39,6 @@ services:
     logging: *default-logging
     healthcheck: *default-healthcheck
     networks:
-      - rustfs-network
       - letsencrypt-network
 volumes:
   rustfs-data:
@@ -47,7 +46,5 @@ volumes:
   rustfs-logs:
     name: rustfs-logs
 networks:
-  rustfs-network:
-    name: rustfs-network
   letsencrypt-network:
     external: true
