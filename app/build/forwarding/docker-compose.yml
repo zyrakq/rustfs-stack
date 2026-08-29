@@ -31,8 +31,8 @@ services:
       - rustfs-data:/data
       - rustfs-logs:/logs
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - 9000:9000
+      - 9001:9001
 volumes:
   rustfs-data:
     name: rustfs-data
