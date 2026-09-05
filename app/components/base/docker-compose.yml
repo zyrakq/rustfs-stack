@@ -27,8 +27,10 @@ services:
     security_opt:
       - "no-new-privileges:true"
     environment:
-      RUSTFS_VOLUMES: ${RUSTFS_VOLUMES:-/data/rustfs{0..3}}
+      RUSTFS_ADDRESS: ${RUSTFS_ADDRESS}
+      RUSTFS_CONSOLE_ADDRESS: ${RUSTFS_CONSOLE_ADDRESS}
       RUSTFS_CONSOLE_ENABLE: ${RUSTFS_CONSOLE_ENABLE:-true}
+      RUSTFS_VOLUMES: ${RUSTFS_VOLUMES:-/data/rustfs{0..3}}
       RUSTFS_RPC_SECRET: ${RUSTFS_RPC_SECRET}
       RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY}
       RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY}
