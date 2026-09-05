@@ -34,9 +34,6 @@ services:
         ${S3_VIRTUAL_HOST}:
           "/":
             port: ${S3_VIRTUAL_PORT}
-        *.${S3_VIRTUAL_HOST}:
-          "/":
-            port: ${S3_VIRTUAL_PORT}
       LETSENCRYPT_HOST: ${LETSENCRYPT_HOST}
       LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
     volumes:
